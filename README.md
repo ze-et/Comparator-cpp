@@ -2,12 +2,12 @@
 Minimally obstrusive, header-only implementation of a chain comparison system in C++... but mainly a fun project.
 
 ## Motivation
-My main inspiration for this was seeing how Python lets you chain comparisons. In fact, I used Python's behavior as a standard, comparing its resulting values to my class.
+My main inspiration for this was seeing how Python lets you chain comparisons. In fact, I used Python's behavior as a standard for my implementation.
 
-While C++ in no way lets you do clean chain comparisons (as operators for primitive classes like `int` cannot be overloaded), the closest thing it has to offer in my opinion is creating a class that has an unique overload for the comparison operators, hence my implementation.
+While C++ in no way lets you do clean chain comparisons (as operators for primitive classes like `int` cannot be overloaded), the closest thing it has to offer is creating a class that has an unique overload for the comparison operators. Thus, my implementation does exactly that.
 
 ## Using the header
-The header provides the classes `Comparator<T>` and `Comparator_Begin<T>`. For all intents and purposes, the only class you have to care about is `Comparator_Begin<T>`, as it will do the job for you.
+The header provides the class `Comparator_Begin<T>`, a class which lets you start comparison chains via its overloaded stream operator `<<`.
 1. Create a `Comparator_Begin<T>`, with a class of your choice. It will be constant, so I recommend making it const or constexpr.
 ```c++
 static constexpr Comparator_Begin<int> Comp;
