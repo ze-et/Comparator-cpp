@@ -21,7 +21,8 @@ bool result = Comp << 3 < 5 > 1 < a > ...;
 **Note**: Evaluating the end result is what officially ends the comparison chain. Not doing so results in a memory leak. However, the only way to not have that happen is to do a comparison chain whose value gets never used, or in other words has no use in the code.
 
 ## Other
-- Why the stream operator `<<`? As it happens, the comparison operators are shockingly high priority. Only the unary operators and arithmetic operators, member access, and scope operators beat them. There's no use in using the unary operators and the arithmetic operators aren't as clear cut for me. Meanwhile, the stream operator already is an indicator of fun shenanigans. Thus, it gets the honor of being my operator of choice here.
+- Why the stream operator `<<`? As it happens, the comparison operators are shockingly high priority. Only the unary operators and arithmetic operators, member access operators, and scope operator beat them. There's no use in using the unary operators and the arithmetic operators aren't as clear cut for me. Finally, the member access operators are strictly a no-go.<br>
+  Meanwhile, the stream operator already is an indicator of fun shenanigans. Thus, it gets the honor of being my operator of choice here.
 - Should you be interested in seeing what is being calculated behind the scenes, the `DEBUG` define prints out every individual comparison. Do note that C++23 is required to support `std::print`.
 
 ## Licensing
